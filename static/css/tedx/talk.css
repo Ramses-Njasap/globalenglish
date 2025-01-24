@@ -1,0 +1,115 @@
+.talk-section-container {
+    display: flex;
+    flex-direction: row;
+}
+
+.talk-section-container .main-talk {
+    width: 75%;
+    padding: 16px 32px;
+}
+
+.talk-section-container .other-talks {
+    width: 25%;
+    height: 90vh;
+    margin: 0 auto;
+    overflow-y: scroll;
+}
+
+/* Webkit scrollbar styling */
+.talk-section-container .other-talks::-webkit-scrollbar {
+    width: 8px;
+}
+
+.talk-section-container .other-talks::-webkit-scrollbar-thumb {
+    background-color: var(--button-background); /* Default color if variable is not defined */
+    border-radius: 10px;
+    border: 2px solid #ccc;
+}
+
+.talk-section-container .other-talks::-webkit-scrollbar-track {
+    background-color: #f1f1f1;
+    border-radius: 10px;
+}
+
+.talk-section-container .other-talks::-webkit-scrollbar-thumb:hover {
+    background-color: var(--button-background); /* Thumb color on hover */
+}
+
+/* Firefox scrollbar styling */
+.talk-section-container .other-talks {
+    scrollbar-width: thin;
+    scrollbar-color: var(--button-background, #007bff) #f1f1f1;
+}
+
+.talk-section-container .main-talk .talk-video {
+    height: 80vh;
+    width: 100%;
+}
+
+.talk-section-container .main-talk .talk-video iframe {
+    height: 100%;
+    width: 100%;
+}
+
+.talk-section-container .other-talks .card {
+    width: 100%;
+    padding: 16px 2px;
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 0 1px 5px rgba(0, 0, 0, 0.1);
+    transition: transform 0.3s ease;
+    cursor: pointer;
+}
+
+.talk-section-container .other-talks .card:hover {
+    transform: translateY(-5px);
+}
+
+.talk-section-container .other-talks .card .thumbnail {
+    width: 250px;
+    height: 150px;
+}
+
+.talk-section-container .other-talks .card .thumbnail img {
+    width: 100%;
+    height: 100%;
+    position: relative;
+    object-fit: cover;
+}
+
+.talk-section-container .other-talks .card .thumbnail .play-button {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 50px;
+    height: 50px;
+    background: rgba(0, 0, 0, 0.7);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    opacity: 0;
+    transition: opacity 0.3s;
+    color: var(--fallback-color);
+}
+
+.talk-section-container .other-talks .card:hover .talk-section-container .other-talks .card .thumbnail .play-button {
+    opacity: 1;
+}
+
+@media (max-width: 700px) {
+    .talk-section-container {
+        flex-direction: column;
+    }
+
+    .talk-section-container .main-talk {
+        width: 100%;
+        padding: 0;
+    }
+
+    .talk-section-container .other-talks {
+        display: none;
+        padding: 0;
+    }
+}

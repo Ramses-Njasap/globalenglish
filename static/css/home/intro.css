@@ -1,0 +1,85 @@
+.section-body {
+    display: flex;
+    flex-direction: row;
+}
+
+.author {
+    width: 50%;
+}
+
+.author .author-meta-data {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    flex-wrap: wrap-reverse;
+}
+
+.author .author-meta-data .image {
+    width: 70px;
+    height: 70px;
+    border-radius: 50%;
+}
+
+.author .author-meta-data .image img {
+    width: inherit;
+    height: inherit;
+    border-radius: inherit;
+}
+
+.author .author-meta-data .author-info {
+    padding-left: 15px;
+}
+
+.organisation {
+    width: 50%;
+    display: flex;
+    flex-direction: row;
+    flex-wrap: wrap;
+}
+
+.organisation .first-div,
+.organisation .second-div {
+    width: 50%;
+}
+
+.organisation .first-div .first-line {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+}
+
+@media (max-width: 768px) {
+    .section-header {
+        width: 100%;
+    }
+    .section-body {
+        flex-direction: column;
+    }
+    .author, .organisation {
+        width: 100%;
+    }
+    .author {
+        order: 1;
+    }
+    .organisation {
+        order: -1;
+    }
+    .author .about-author {
+        display: none;
+    }
+    .organisation {
+        flex-direction: column;
+        margin-top: 40px;
+    }
+    .geaei-acronym {
+        display: none;
+    }
+    .organisation .first-div,
+    .organisation .second-div {
+        width: 100%;
+    }
+
+    .organisation .first-div .first-line {
+        align-items: safe;
+    }
+}

@@ -1,0 +1,104 @@
+.blog-section-container {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    font-family: var(--normal-font);
+}
+
+.blog-section-container .other-blogs {
+    width: 45%;
+    padding: 16px;
+}
+
+.blog-section-container .main-blog {
+    width: 65%;
+    display: flex;
+    flex-direction: row;
+    padding-left: 16px;
+}
+
+.blog-section-container .other-blogs .other-blog {
+    display: flex;
+    flex-direction: row;
+    padding: 16px 0px;
+}
+
+.blog-section-container .other-blogs .other-blog:not(:first-of-type) {
+    border-top: 1.5px solid black;
+}
+
+.blog-section-container .other-blogs .other-blog .blog-image {
+    width: 105px;
+    height: 105px;
+    border-radius: 50%;
+}
+
+.blog-section-container .other-blogs .other-blog .blog-image img {
+    width: inherit;
+    height: inherit;
+    border-radius: inherit;
+}
+
+.blog-section-container .other-blogs .other-blog .blog-text {
+    padding-left: 16px;
+}
+.blog-section-container .other-blogs .other-blog .blog-text h6 {
+    color: var(--text-color);
+}
+
+.blog-section-container .main-blog .main-blog-image {
+    width: 50%;
+    height: 450px;
+}
+
+.blog-section-container .main-blog .main-blog-text {
+    width: 50%;
+    padding-left: 16px;
+}
+
+.blog-section-container .main-blog .main-blog-image img {
+    width: 100%;
+    height: inherit;
+}
+
+.blog-section-container .main-blog .main-blog-text .is-blog {
+    background-color: var(--button-background);
+    width: fit-content;
+    padding: 4px 16px;
+}
+
+.blog-section-container .main-blog .main-blog-text .is-blog h6 {
+    color: var(--fallback-color);
+}
+
+.short-divider {
+    width: 100px;
+}
+
+.more-blogs h6 {
+    color: var(--fallback-color)
+}
+
+@media only screen and (max-width: 768px) {
+    .blog-section-container {
+        flex-direction: column;
+    }
+
+    .blog-section-container .other-blogs,
+    .blog-section-container .main-blog {
+        width: 100%;
+        padding-left: 0px;
+    }
+}
+
+@media only screen and (max-width: 500px) {
+    .blog-section-container .main-blog {
+        flex-direction: column;
+    }
+
+    .blog-section-container .main-blog .main-blog-image,
+    .blog-section-container .main-blog .main-blog-text {
+        width: 100%;
+        padding-left: 0px;
+    }
+}

@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+
+{% load static %}
+
+{% block "title_tag" %}
+    Home
+{% endblock "title_tag" %}
+
+{% block "link_tags" %}
+<!-- Link Tags Here -->
+    <link rel="stylesheet" href="{% static 'css/home/intro.css' %}">
+    <link rel="stylesheet" href="{% static 'css/home/about.css' %}">
+    <link rel="stylesheet" href="{% static 'css/home/teds.css' %}">
+    <link rel="stylesheet" href="{% static 'css/home/course.css' %}">
+    <link rel="stylesheet" href="{% static 'css/home/testimonial.css' %}">
+    <link rel="stylesheet" href="{% static 'css/home/contact.css' %}">
+    <link rel="stylesheet" href="{% static 'css/home/blog.css' %}">
+{% endblock "link_tags" %}
+
+{% block "content" %}
+
+<!-- Body Content Here -->
+    {% include "home/intro.html" %}
+
+    {% include "home/about.html" %}
+
+    {% include "home/teds.html" %}
+
+    {% include "home/course.html" %}
+
+    {% include "home/testimonial.html" %}
+
+    {% include "home/contact.html" %}
+
+    {% include "home/blog.html" %}
+
+{% endblock "content" %}
+
+{% block "script_tags" %}
+    <script src="{% static 'js/home/teds.js' %}"></script>
+{% endblock "script_tags" %}

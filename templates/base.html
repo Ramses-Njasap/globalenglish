@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+    {% block "meta_tags" %}{% endblock "meta_tags" %}
+    <title>
+        {% block "title_tag" %}{% endblock "title_tag" %} | English Express Africa Empowerment Initiative
+    </title>
+    {% load static %}
+    <link rel="stylesheet" href="{% static 'fontawesome/css/all.min.css' %}">
+    <link rel="stylesheet" href="{% static 'css/base.css' %}">
+    <link rel="stylesheet" href="{% static 'css/header.css' %}">
+    <link rel="stylesheet" href="{% static 'css/footer.css' %}">
+    {% block "link_tags" %}{% endblock "link_tags" %}
+</head>
+<body>
+    {% include "header.html" with header_text=header_text page_location=page_location %}
+    {% block "content" %}{% endblock "content" %}
+    {% include "footer.html" %}
+
+    <script src="{% static 'js/header.js' %}"></script>
+    {% block "script_tags" %}
+    <!-- Script Blocks Should Be Left Empty -->
+    {% endblock "script_tags" %}
+</body>
+</html>

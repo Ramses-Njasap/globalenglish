@@ -1,0 +1,23 @@
+<section class="header" style="background-image: url('https://via.assets.so/img.jpg?w=400&h=150&tc=blue&bg=#cecece'); background-size: cover; background-position: center;">
+  <div class="header-nav">
+    <div class="sides">
+      <a href="#" class="logo">DONATE</a>
+    </div>
+    <div class="sides"> <a href="#" class="menu" id="openMenu"> </a></div>
+  </div>
+    
+    <div class="header-caption">
+        <h1 style="color: white">
+          <small style="font-size: 20px;">{{page_location}}</small><br>
+          {{header_text}}
+        </h1>
+    </div>
+    
+</section>
+  
+<dialog>
+  <a href="{% url 'home:index' %}">Home</a>
+  <a href="{% url 'tedx:index' %}">TedX</a>
+  <a href="{% url 'course:index' %}">Courses</a>
+  <a href="{% url 'blog:index' %}">Blog</a>
+</dialog>

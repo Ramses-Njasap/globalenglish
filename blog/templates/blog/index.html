@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+
+{% load static %}
+
+{% block "title_tag" %}
+    Blogs
+{% endblock "title_tag" %}
+
+{% block "link_tags" %}
+<!-- Link Tags Here -->
+    <link rel="stylesheet" href="{% static 'css/blog/nav.css' %}">
+    <link rel="stylesheet" href="{% static 'css/blog/blog.css' %}">
+{% endblock "link_tags" %}
+
+{% block "content" %}
+
+<!-- Body Content Here -->
+    {% include "blog/nav.html" %}
+    {% include "blog/blog.html" %}
+
+{% endblock "content" %}
+
+{% block "script_tags" %}
+{% endblock "script_tags" %}

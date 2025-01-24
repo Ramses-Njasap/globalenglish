@@ -1,0 +1,186 @@
+/* base.css */
+@import url('https://fonts.googleapis.com/css2?family=Kumbh+Sans:wght@100..900&family=Nunito:ital,wght@0,200..1000;1,200..1000&display=swap');
+
+:root {
+    --text-color: #6b6e71;
+    --highlight-color: #000000;
+    --fallback-color: #ffffff;
+    --button-background: #14452f;
+    --secondary-background: #ffd700;
+    --base-size: 1rem;
+    --font-normal: "Nunito", sans-serif;
+    --font-header: "Kumbh Sans", sans-serif;
+    --header-color: #000000;
+    --error-color: #a52a2a;
+}
+
+/* :root {
+    --primary-background: #ffd700;
+    --secondary-background: #ffd700;
+    --primary-color: #394630;
+    --secondary-color: #2b2b2b;
+    --tertiary-color: #a52a2a;
+    --body-background: #f2f8f1;
+    --base-size: 1rem;
+    --font-normal: "Manrope", "serif";
+    --font-header: "DM Sans", serif;
+    --box-shadow: rgba(255, 215, 0, 0.25);
+    --error-color: #a52a2a;
+} */
+
+
+html, body {
+    font-size: var(--base-size);
+    font-family: var(--font-normal);
+    color: var(--text-color);
+    background-color: var(--fallback-color);
+    width: 100%;
+    margin: 0;
+}
+
+/* Style the scrollbar for the whole page */
+html {
+    scroll-behavior: smooth; /* Optional: Smooth scrolling when jumping to anchor links */
+}
+
+body {
+    overflow-y: auto; /* Makes the scrollbar always visible */
+}
+
+/* Webkit scrollbar styling */
+html::-webkit-scrollbar {
+    width: 12px; /* Adjust the width of the scrollbar */
+}
+
+html::-webkit-scrollbar-thumb {
+    background-color: var(--highlight-color); /* Color of the scrollbar thumb (the draggable part) */
+    border: 2px solid var(--text-color); /* Optional: add a border around the thumb */
+}
+
+html::-webkit-scrollbar-track {
+    background-color: var(--fallback-color); /* Background color of the track */
+}
+
+html::-webkit-scrollbar-thumb:hover {
+    background-color: var(--highlight-color); /* Change color when hovering over the thumb */
+}
+
+/* Firefox scrollbar styling */
+body {
+    scrollbar-width: thin; /* Makes the scrollbar thin */
+    scrollbar-color: var(--highlight-color) var(--fallback-color); /* Sets the thumb and track color */
+}
+
+section {
+    padding: 20px 30px;
+    min-height: 85vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    font-family: var(--font-normal);
+}
+
+h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-header);
+    color: var(--highlight-color);
+    margin: 0;
+    padding: 0;
+}
+
+h1 {
+    font-size: calc(var(--base-size) * 4);
+    font-weight: 900;
+}
+
+h2 {
+    font-size: calc(var(--base-size) * 3);
+    font-weight: 700;
+}
+
+h3 {
+    font-size: calc(var(--base-size) * 2);
+    font-weight: 600;
+}
+
+h4 {
+    font-size: calc(var(--base-size) * 1.5);
+    font-weight: 500;
+}
+
+h5 {
+    font-size: calc(var(--base-size) * 1.25);
+    font-weight: bold;
+}
+
+h6 {
+    font-size: calc(var(--base-size) * 1.125);
+    font-weight: bold;
+}
+
+.section-header {
+    width: 40%;
+    text-align: left;
+}
+
+.spacer-inner-0 {
+    height: 10px;
+}
+
+.spacer-inner {
+    height: 20px;
+}
+
+.spacer-inner-2x {
+    height: 40px;
+}
+
+.spacer-inner-3x {
+    height: 60px;
+}
+
+.spacer-inner-4x {
+    height: 80px;
+}
+
+@media (max-width: 320px) {
+    h1 {
+        font-size: calc(var(--base-size) * 3);
+        font-weight: 900;
+    }
+    
+    h2 {
+        font-size: calc(var(--base-size) * 2);
+        font-weight: 700;
+    }
+    
+    h3 {
+        font-size: calc(var(--base-size) * 1.5);
+        font-weight: 600;
+    }
+    
+    h4 {
+        font-size: calc(var(--base-size) * 1.25);
+        font-weight: 500;
+    }
+    
+    h5 {
+        font-size: calc(var(--base-size) * 1.125);
+        font-weight: bold;
+    }
+    .section-header {
+        width: 100%;
+    }
+}
+
+button {
+    padding: 20px 30px;
+    background-color: var(--button-background);
+    color: var(--fallback-color);
+    border: none;
+    outline: none;
+    cursor: pointer;
+}
+
+button h6 {
+    color: var(--fallback-color);
+}

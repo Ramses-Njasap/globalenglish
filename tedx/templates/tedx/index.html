@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+
+{% load static %}
+
+{% block "title_tag" %}
+    Tedx
+{% endblock "title_tag" %}
+
+{% block "link_tags" %}
+<!-- Link Tags Here -->
+    <link rel="stylesheet" href="{% static 'css/tedx/nav.css' %}">
+    <link rel="stylesheet" href="{% static 'css/tedx/tedx.css' %}">
+{% endblock "link_tags" %}
+
+{% block "content" %}
+
+<!-- Body Content Here -->
+    {% include "tedx/nav.html" %}
+    {% include "tedx/tedx.html" %}
+
+{% endblock "content" %}
+
+{% block "script_tags" %}
+{% endblock "script_tags" %}

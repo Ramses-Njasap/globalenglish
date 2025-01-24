@@ -1,0 +1,91 @@
+.footer-section {
+    background-color: var(--highlight-color);
+    color: var(--fallback-color);
+    min-height: 50vh;
+}
+
+.footer-section .footer-section-container {
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+    align-items: center;
+    gap: 16px;
+}
+
+.footer-section .footer-section-container .organisation-name {
+    width: 50%;
+}
+
+.footer-section .footer-section-container .organisation-name h2 {
+    color: var(--fallback-color);
+}
+
+.footer-section .footer-section-container .other-info {
+    width: 50%;
+    display: flex;
+    flex-direction: row;
+}
+
+.footer-section .footer-section-container .other-info .address h4,
+.footer-section .footer-section-container .other-info .contact h4,
+.footer-section .footer-section-container .other-info .contact h5 {
+    color: var(--fallback-color);
+}
+
+.footer-section .footer-section-container .other-info .address {
+    width: 50%;
+}
+
+.footer-section .footer-section-container .other-info .contact {
+    width: 50%;
+}
+
+.footer-section .footer-section-container .other-info .address .social-icons {
+    display: flex;
+    flex-direction: row;
+    gap: 16px;
+}
+
+.footer-section .footer-section-container .other-info .address .social-icons a {
+    width: 50px;
+    height: 50px;
+    border: 1px solid var(--fallback-color);
+    border-radius: 50%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+
+.footer-section .footer-section-container .other-info .address .social-icons a i {
+    color: var(--fallback-color);
+}
+
+
+@media only screen and (max-width: 768px) {
+    .footer-section .footer-section-container {
+        flex-direction: column;
+    }
+    .footer-section .footer-section-container .organisation-name,
+    .footer-section .footer-section-container .other-info {
+        width: 100%;
+    }
+    .footer-section .footer-section-container .other-info {
+        margin-top: 16px;
+    }
+}
+
+@media only screen and (max-width: 375px) {
+    .footer-section .footer-section-container .other-info {
+        flex-direction: column;
+    }
+
+    .footer-section .footer-section-container .other-info .address,
+    .footer-section .footer-section-container .other-info .contact {
+        width: 100%;
+    }
+
+    .footer-section .footer-section-container .other-info .contact {
+        margin-top: 16px;
+    }
+}
