@@ -1,0 +1,76 @@
+#join-us h2 {
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+.join-content {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    flex-wrap: wrap;
+}
+
+.join-info,
+.join-form {
+    width: 48%; /* For larger screens */
+    margin-bottom: 20px;
+}
+
+.join-info h3,
+.join-form h3 {
+    font-size: 24px;
+    margin-bottom: 10px;
+}
+
+.join-info ul {
+    list-style-type: none;
+    padding: 0;
+}
+
+.join-info ul li {
+    margin-bottom: 10px;
+    font-size: 16px;
+}
+
+.join-info ul li strong {
+    font-weight: bold;
+}
+
+.join-form label {
+    display: block;
+    margin-bottom: 5px;
+}
+
+.join-form input,
+.join-form textarea {
+    width: 98%;
+    padding: 10px;
+    margin-bottom: 15px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+}
+
+.join-form button {
+    padding: 10px 15px;
+    background-color: var(--button-background);
+    color: white;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+.join-form button:hover {
+    background-color: var(--button-background);
+}
+
+/* Responsive Design: Column layout for smaller screens */
+@media screen and (max-width: 768px) {
+    .join-content {
+        flex-direction: column;
+    }
+
+    .join-info,
+    .join-form {
+        width: 100%; /* Take full width on small screens */
+    }
+}

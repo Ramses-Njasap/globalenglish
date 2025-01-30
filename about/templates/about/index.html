@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+
+{% load static %}
+
+{% block "title_tag" %}
+    About
+{% endblock "title_tag" %}
+
+{% block "link_tags" %}
+<!-- Link Tags Here -->
+    <link rel="stylesheet" href="{% static 'css/about/intro.css' %}">
+    <link rel="stylesheet" href="{% static 'css/about/mission.css' %}">
+    <link rel="stylesheet" href="{% static 'css/about/founders.css' %}">
+    <link rel="stylesheet" href="{% static 'css/about/join.css' %}">
+{% endblock "link_tags" %}
+
+{% block "content" %}
+
+<!-- Body Content Here -->
+    {% include "about/intro.html" %}
+    {% include "about/mission.html" %}
+    {% include "about/founders.html" %}
+    {% include "about/join.html" %}
+
+{% endblock "content" %}
+
+{% block "script_tags" %}
+{% endblock "script_tags" %}

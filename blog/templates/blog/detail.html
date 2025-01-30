@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+
+{% load static %}
+
+{% block "title_tag" %}
+    {% if blog_detail %} {{blog_detail.title}} {% else %} Not Found {% endif %} | Blogs
+{% endblock "title_tag" %}
+
+{% block "link_tags" %}
+<!-- Link Tags Here -->
+    <link rel="stylesheet" href="{% static 'css/blog/nav.css' %}">
+    <link rel="stylesheet" href="{% static 'css/blog/blog.css' %}">
+{% endblock "link_tags" %}
+
+{% block "content" %}
+
+<!-- Body Content Here -->
+    {% include "blog/nav.html" with blog_categories=blog_categories %}
+    {% include "blog/blog.html" with blog_detail=blog_detail %}
+
+{% endblock "content" %}
+
+{% block "script_tags" %}
+{% endblock "script_tags" %}

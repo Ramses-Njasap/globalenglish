@@ -19,12 +19,18 @@ from django.urls import path, include
 from django.conf import settings
 from django.conf.urls.static import static
 
+admin.site.site_title = "Global English Admin"
+admin.site.site_header = "Welcome to My Global English Admin"
+admin.site.index_title = "Admin Dashboard"
+
 urlpatterns = [
-    path('admin/', admin.site.urls),
+    path('s/admin/', admin.site.urls),
+    path("tinymce/", include("tinymce.urls")),
     path("", include("home.urls", namespace="home")),
     path("tedx/", include("tedx.urls", namespace="tedx")),
     path("blogs/", include("blog.urls", namespace="blog")),
-    path("course/", include("course.urls", namespace="course")),
+    path("courses/", include("course.urls", namespace="course")),
+    path("about/", include("about.urls", namespace="about")),
 ]
 
 if settings.DEBUG:

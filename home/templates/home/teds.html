@@ -12,7 +12,7 @@
                 and drive meaningful change in their communities.
             </span>
             <div class="spacer-inner-2x"></div>
-            <div class="presentation" id="modalOpen">
+            <div class="presentation" {% if featured_tedx %} id="modalOpen" {% endif %}>
                 <div class="icon">
                     <i class="fa-solid fa-play fa-2x"></i>
                 </div>
@@ -27,7 +27,7 @@
             <div class="teds-data">
                 <div class="data-count">
                     <h2>
-                        100+
+                        {{tedx_count}}
                     </h2>
                 </div>
                 <div class="data-info">
@@ -45,7 +45,7 @@
             <div class="teds-data">
                 <div class="data-count">
                     <h2>
-                        200+
+                        {{future_tedx_count}}
                     </h2>
                 </div>
                 <div class="data-info">
@@ -62,7 +62,7 @@
             </div>
             <div class="spacer-inner"></div>
             <div>
-                <a href="">
+                <a href="{% url 'tedx:index' %}">
                     <button>
                         <h6>
                             Teds Talks
@@ -73,17 +73,21 @@
         </div>
     </div>
 
-    <div class="modal" id="modal">
-        <div class="modal-close" id="modalClose">
-            <i class="fa-solid fa-xmark fa-2x"></i>
+    {% if featured_tedx %}
+
+        <div class="modal" id="modal">
+            <div class="modal-close" id="modalClose">
+                <i class="fa-solid fa-xmark fa-2x"></i>
+            </div>
+            <div class="spacer-inner"></div>
+            <iframe 
+                src="{{featured_tedx.video_url}}" 
+                frameborder="0"
+                id="tedVideoPresentation" 
+                allowfullscreen>
+            </iframe>
         </div>
-        <div class="spacer-inner"></div>
-        <iframe 
-            src="https://www.youtube.com/embed/eIho2S0ZahI" 
-            frameborder="0"
-            id="tedVideoPresentation" 
-            allowfullscreen>
-        </iframe>
-    </div>
+
+    {% endif %}
 
 </section>

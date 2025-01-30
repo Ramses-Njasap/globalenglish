@@ -1,133 +1,109 @@
 <section>
-    <div class="blog-section-container">
-        <div class="blogs">
-            <div class="blog">
-                <img src="https://via.assets.so/img.jpg?w=400&h=150&tc=blue&bg=#cecece" alt="Blog Post Thumbnail">
-                <div class="spacer-inner"></div>
-                <div class="blog-title">
-                    <h3>
-                        <b>
-                            Hello World Application
-                        </b>
-                    </h3>
-                </div>
+    {% if blogs or blog_detail %}
+        <div class="blog-section-container">
+            <div class="blogs">
+
+                {% if blog_detail %}
+                    <div class="blog">
+                        <img src="{{blog_detail.image.url}}" alt="Blog Post Thumbnail">
+                        <div class="spacer-inner"></div>
+                        <div class="blog-title">
+                            <h3>
+                                <b>
+                                    {{blog_detail.title}}
+                                </b>
+                            </h3>
+                        </div>
+                        <div class="spacer-inner"></div>
+                        <div>
+                            {{blog_detail.description}}
+                        </div>
+                        <div class="spacer-inner"></div>
+                        <div>
+                            {{blog_detail.content|safe}}
+                        </div>
+                    </div>
+                    <div class="spacer-inner-2x"></div>
+
+                {% else %}
+                
+                    {% for blog in blogs %}
+                        <div class="blog">
+                            <img src="{{blog.image.url}}" alt="Blog Post Thumbnail">
+                            <div class="spacer-inner"></div>
+                            <a href="{% url 'blog:detail' blog.pk %}" class="blog-title">
+                                <h3>
+                                    <b>
+                                        {{blog.title|truncatechars:40}}
+                                    </b>
+                                </h3>
+                            </a>
+                            <div class="spacer-inner"></div>
+                            <div>
+                                {{blog.description|truncatechars:300}}
+                            </div>
+                        </div>
+                        <div class="spacer-inner-2x"></div>
+                    {% endfor %}
+                
+                {% endif %}
+
             </div>
-            <div class="spacer-inner-2x"></div>
-            <div class="blog">
-                <img src="https://via.assets.so/img.jpg?w=400&h=150&tc=blue&bg=#cecece" alt="Blog Post Thumbnail">
+            <div class="side-bar">
+                <div class="search-container">
+                    <form action="{% url 'blog:index' %}" method="get">
+                        <input type="text" name="query" class="search-input" placeholder="Search talks...">
+                        <i class="fa fa-search search-icons"></i>
+                    </form>
+                </div>
                 <div class="spacer-inner"></div>
-                <div class="blog-title">
-                    <h3>
-                        <b>
-                            Hello World Application
-                        </b>
-                    </h3>
+                <div class="recent-blogs">
+                    <div class="spacer-inner"></div>
+
+                    {% for recent_blog in recent_blogs %}
+
+                        <div class="recent-blog">
+                            <div class="blog-image">
+                                <img src="{{recent_blog.image.url}}" alt="Blog Post Thumbnail">
+                            </div>
+                            <div class="blog-title">
+                                <small>
+                                    <b>
+                                        Blog
+                                    </b>
+                                </small>
+                                <h5>
+                                    <b>
+                                        {{recent_blog.title|truncatechars:40}}
+                                    </b>
+                                </h5>
+                                <small>
+                                    {{ recent_blog.created_at|date:"F d, Y" }}
+                                </small>
+                            </div>
+                        </div>
+
+                    {% endfor %}
+
+                    <div class="spacer-inner-0"></div>
+                    <hr style="color: #000; width: 100%; margin: 0 auto;">
+                    <div class="spacer-inner-0"></div>
+
+                    <div class="blog_categories">
+
+                        {% for blog_category in blog_categories %}
+                        
+                            <a href="{% url 'blog:index' %}?category={{blog_category.name}}" class="category">
+                                {{blog_category.name}}
+                            </a>
+
+                        {% endfor %}
+                    </div>
+                    
                 </div>
             </div>
         </div>
-        <div class="side-bar">
-            <div class="search-container">
-                <form action="">
-                    <input type="text" class="search-input" placeholder="Search talks...">
-                    <i class="fa fa-search search-icons"></i>
-                </form>
-            </div>
-            <div class="spacer-inner"></div>
-            <div class="recent-blogs">
-                <div class="spacer-inner"></div>
-                <div class="recent-blog">
-                    <div class="blog-image">
-                        <img src="https://via.assets.so/img.jpg?w=400&h=150&tc=blue&bg=#cecece" alt="Blog Post Thumbnail">
-                    </div>
-                    <div class="blog-title">
-                        <small>
-                            <b>
-                                Blog
-                            </b>
-                        </small>
-                        <h5>
-                            <b>
-                                Blog Title Here
-                            </b>
-                        </h5>
-                        <small>21 April, 2021</small>
-                    </div>
-                </div>
-
-                <div class="recent-blog">
-                    <div class="blog-image">
-                        <img src="https://via.assets.so/img.jpg?w=400&h=150&tc=blue&bg=#cecece" alt="Blog Post Thumbnail">
-                    </div>
-                    <div class="blog-title">
-                        <small>
-                            <b>
-                                Blog
-                            </b>
-                        </small>
-                        <h5>
-                            <b>
-                                Blog Title Here
-                            </b>
-                        </h5>
-                        <small>21 April, 2021</small>
-                    </div>
-                </div>
-
-                <div class="recent-blog">
-                    <div class="blog-image">
-                        <img src="https://via.assets.so/img.jpg?w=400&h=150&tc=blue&bg=#cecece" alt="Blog Post Thumbnail">
-                    </div>
-                    <div class="blog-title">
-                        <small>
-                            <b>
-                                Blog
-                            </b>
-                        </small>
-                        <h5>
-                            <b>
-                                Blog Title Here
-                            </b>
-                        </h5>
-                        <small>21 April, 2021</small>
-                    </div>
-                </div>
-                <div class="recent-blog">
-                    <div class="blog-image">
-                        <img src="https://via.assets.so/img.jpg?w=400&h=150&tc=blue&bg=#cecece" alt="Blog Post Thumbnail">
-                    </div>
-                    <div class="blog-title">
-                        <small>
-                            <b>
-                                Blog
-                            </b>
-                        </small>
-                        <h5>
-                            <b>
-                                Blog Title Here
-                            </b>
-                        </h5>
-                        <small>21 April, 2021</small>
-                    </div>
-                </div>
-                <div class="recent-blog">
-                    <div class="blog-image">
-                        <img src="https://via.assets.so/img.jpg?w=400&h=150&tc=blue&bg=#cecece" alt="Blog Post Thumbnail">
-                    </div>
-                    <div class="blog-title">
-                        <small>
-                            <b>
-                                Blog
-                            </b>
-                        </small>
-                        <h5>
-                            <b>
-                                Blog Title Here
-                            </b>
-                        </h5>
-                        <small>21 April, 2021</small>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </div>
+    {% else %}
+        <h1 class="not-found">No Blog Post Found!</h1>
+    {% endif %}
 </section>

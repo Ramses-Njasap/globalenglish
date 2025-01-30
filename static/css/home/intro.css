@@ -7,6 +7,10 @@
     width: 50%;
 }
 
+.author .about-author {
+    padding-right: 7%;
+}
+
 .author .author-meta-data {
     display: flex;
     flex-direction: row;

@@ -37,6 +37,7 @@ DEFAULT_APPS = [
     'django.contrib.sessions',
     'django.contrib.messages',
     'django.contrib.staticfiles',
+    "tinymce",
 ]
 
 MANAGEMENT_APPS = [
@@ -44,6 +45,7 @@ MANAGEMENT_APPS = [
     'tedx.apps.TedxConfig',
     'blog.apps.BlogConfig',
     'course.apps.CourseConfig',
+    'about.apps.AboutConfig',
 ]
 
 INSTALLED_APPS = DEFAULT_APPS + MANAGEMENT_APPS

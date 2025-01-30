@@ -15,8 +15,8 @@
 {% block "content" %}
 
 <!-- Body Content Here -->
-    {% include "blog/nav.html" %}
-    {% include "blog/blog.html" %}
+    {% include "blog/nav.html" with blog_categories=blog_categories %}
+    {% include "blog/blog.html" with blogs=blogs recent_blogs=recent_blogs blog_categories=blog_categories %}
 
 {% endblock "content" %}
 

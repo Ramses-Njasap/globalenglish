@@ -1,0 +1,97 @@
+<section>
+
+    {% if courses or course_detail %}
+        <div class="course-section-container">
+            <div class="main-course">
+                <div class="course-video">
+                    {% if course_detail.video_url %}
+
+                        <iframe 
+                            src="{{course_detail.video_url}}"
+                            frameborder="0"
+                            id="tedVideoPresentation" 
+                            allowfullscreen>
+                        </iframe>
+                    
+                    {% else %}
+                        
+                        <img src="{{course_detail.image.url}}" alt="Course Thumbnail">
+
+                    {% endif %}
+                </div>
+
+                {% if not course_detail.video_url %}
+                
+                    <div class="course-meta-data">
+                        <div class="course-tutor">
+                            <div class="image">
+                                <img src="{{course_detail.tutor.image.url}}" alt="Tutor Thumbnail">
+                            </div>
+                            <div class="tutor-name">
+                                <h6>
+                                    {{course_detail.tutor.name}}
+                                </h6>
+                                <small>
+                                    <b>
+                                        {{course_detail.category.name}}
+                                    </b>
+                                </small>
+                            </div>
+                        </div>
+                        <div class="inquire-course">
+                            <form action="{% url 'course:detail' course_detail.pk %}" method="get">
+                                <label for="inquire">Enquire about Course</label>
+                                <input type="text" id="inquire" name="contact-info" placeholder="Inquire: Enter Whatsapp or email">
+                            </form>
+                        </div>
+                    </div>
+                
+                {% endif %}
+
+                <div class="spacer-inner"></div>
+                <div class="video-meta-data">
+                    <h2>{{course_detail.title}}</h2>
+                </div>
+                <div class="spacer-inner"></div>
+                <div>
+                    {{course_detail.description}}
+                </div>
+                <div class="spacer-inner"></div>
+                <div>
+                    {{course_detail.content|safe}}
+                </div>
+            </div>
+            <div class="other-courses">
+
+                {% for course in courses %}
+
+                    <a class="card">
+                        <div class="thumbnail">
+                            <img src="{{course.image.url}}" alt="Course Thumbnail">
+                            <div class="play-button">
+                                <i class="fa-solid fa-play"></i>
+                            </div>
+                        </div>
+                        <div class="card-content">
+                            <div class="title">
+                                <h6>
+                                    {{course.title|truncatechars:40}}
+                                </h6>
+
+                            </div>
+                            <div class="speaker">
+                                {{course.tutor.name|truncatechars:30}}
+                            </div>
+                        </div>
+                    </a>
+
+                {% endfor %}
+            </div>
+        </div>
+    
+    {% else %}
+
+        <h1 class="not-found">No Course Found!</h1>
+
+    {% endif %}
+</section>

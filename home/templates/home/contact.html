@@ -4,23 +4,24 @@
          <div id="map"></div>
     </div>
     <!-- Contact Form -->
-    <div class="contact-section">
+    <div class="contact-section" id="contact-us">
         <div class="contact-container">
             <h2>
                 Any Queries? Feel Free to contact us!
             </h2>
             <div class="spacer-inner"></div>
-            <form action="">
+            <form action="{% url 'home:index' %}" method="POST">
+                {% csrf_token %}
                 <div>
-                    <input type="text" placeholder="Enter full name: John Doe" name="name">
+                    <input type="text" placeholder="Enter full name: John Doe" name="name" id="name">
                 </div>
                 <div class="spacer-inner-0"></div>
                 <div>
-                    <input type="email" placeholder="Enter email: johndoe@email.com" name="email">
+                    <input type="text" placeholder="Email or Whatsapp" name="contact" id="contact">
                 </div>
                 <div class="spacer-inner-0"></div>
                 <div>
-                    <textarea name="message" id="" rows="5" placeholder="I will love to..."></textarea>
+                    <textarea name="message" id="message" rows="5" placeholder="I will love to..."></textarea>
                 </div>
                 <div class="spacer-inner-0"></div>
                 <button type="submit" class="button">

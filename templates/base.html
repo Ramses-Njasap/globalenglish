@@ -18,9 +18,68 @@
     {% block "link_tags" %}{% endblock "link_tags" %}
 </head>
 <body>
-    {% include "header.html" with header_text=header_text page_location=page_location %}
+    {% include "header.html" with header_text=header_text page_location=page_location header_image_url=header_image_url %}
     {% block "content" %}{% endblock "content" %}
     {% include "footer.html" %}
+
+    <div class="modal-body" id="modalBody">
+        <div id="closeModal">
+            <i class="fas fa-close fa-2x" style="float: right; cursor: pointer;"></i>
+        </div>
+        <div class="spacer-inner-2x"></div>
+        <div class="modal-body__content">
+            {% for payment in payments %}
+
+                <div class="modal-body__content-img">
+                    <img 
+                        src="{{payment.svg.url}}" alt="">
+                </div>
+                <div class="modal-body__content-payment-info">
+                    <div>{{payment.identifier}}</div>
+                    <div class="copy-container" onclick="copyToClipboard()">
+                        <span id="copyText">{{payment.number}}</span>
+                        <i class="fas fa-copy copy-icon"></i>
+                        <div class="copied-text" id="copiedMessage">Copied!</div>
+                    </div>           
+                </div>
+
+            {% endfor %}
+        </div>
+      </div>
+      
+      <script>
+        function copyToClipboard() {
+            const text = document.getElementById("copyText").innerText;
+            navigator.clipboard.writeText(text).then(() => {
+                const copiedMessage = document.getElementById("copiedMessage");
+                copiedMessage.classList.add("show");
+                setTimeout(() => copiedMessage.classList.remove("show"), 1500);
+            });
+        }
+
+        donateInfo = document.getElementById("donateInfo");
+        modalBody = document.getElementById("modalBody");
+        closeModal = document.getElementById("closeModal");
+
+        donateInfo.addEventListener("click", ()=> {
+            modalBody.style.display = "block";
+            disableScroll()
+        })
+
+        closeModal.addEventListener("click", ()=> {
+            modalBody.style.display = "none";
+            enableScroll()
+        })
+
+        function disableScroll() {
+            document.body.style.overflow = "hidden";
+        }
+
+        function enableScroll() {
+            document.body.style.overflow = "auto"; // or document.body.style.overflow = "";
+        }
+      </script>
+      
 
     <script src="{% static 'js/header.js' %}"></script>
     {% block "script_tags" %}

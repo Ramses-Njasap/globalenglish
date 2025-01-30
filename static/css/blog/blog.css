@@ -117,6 +117,21 @@
     padding-left: 16px;
 }
 
+.blog_categories {
+    display: flex;
+    flex-direction: row;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.blog_categories .category {
+    padding: 8px;
+    border-radius: 4px;
+    background-color: var(--text-color);
+    color: var(--highlight-color);
+    font-size: 14px;
+}
+
 @media (max-width: 800px) {
     .blog-section-container .side-bar {
         display: none;

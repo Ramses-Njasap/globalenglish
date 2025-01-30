@@ -1,133 +1,63 @@
 <section>
-    <div class="talk-section-container">
-        <div class="main-talk">
-            <div class="talk-video">
-                <iframe 
-                    src="https://www.youtube.com/embed/eIho2S0ZahI" 
-                    frameborder="0"
-                    id="tedVideoPresentation" 
-                    allowfullscreen>
-                </iframe>
+
+    {% if tedxs or tedx_detail %}
+        <div class="talk-section-container">
+            <div class="main-talk">
+                <div class="talk-video">
+                    <iframe 
+                        src="{{tedx_detail.video_url}}"
+                        frameborder="0"
+                        id="tedVideoPresentation" 
+                        allowfullscreen>
+                    </iframe>
+                </div>
+                <div class="spacer-inner"></div>
+                <div class="video-meta-data">
+                    <h2>{{tedx_detail.title}}</h2>
+                </div>
+                <div class="spacer-inner"></div>
+                <div>
+                    {{tedx_detail.description}}
+                </div>
+                <div class="spacer-inner"></div>
+                <div>
+                    {{tedx_detail.content|safe}}
+                </div>
             </div>
-            <div class="spacer-inner"></div>
-            <div class="video-meta-data">
-                <h2>asd sdas</h2>
-            </div>
-            <div class="spacer-inner"></div>
-            <div>
-                text here....................
+            <div class="other-talks">
+
+                {% for tedx in tedxs %}
+
+                    <a class="card">
+                        <div class="thumbnail">
+                            <img src="{{tedx.image.url}}" alt="TED Talk Thumbnail">
+                            <div class="play-button">
+                                <i class="fa-solid fa-play"></i>
+                            </div>
+                        </div>
+                        <div class="card-content">
+                            <div class="title">
+                                <h6>
+                                    {{tedx.title|truncatechars:40}}
+                                </h6>
+
+                            </div>
+                            <div class="speaker">
+                                {{tedx.speaker|truncatechars:30}}
+                            </div>
+                            <div class="duration">
+                                {{tedx.formatted_duration}}
+                            </div>
+                        </div>
+                    </a>
+
+                {% endfor %}
             </div>
         </div>
-        <div class="other-talks">
-            <a class="card">
-                <div class="thumbnail">
-                    <img src="https://via.assets.so/img.jpg?w=400&h=150&tc=blue&bg=#cecece" alt="TED Talk Thumbnail">
-                    <div class="play-button">
-                        <i class="fa-solid fa-play"></i>
-                    </div>
-                </div>
-                <div class="card-content">
-                    <div class="title">
-                        <h6>
-                            Overcoming Fear
-                        </h6>
+    
+    {% else %}
 
-                    </div>
-                    <div class="speaker">Michael Lee</div>
-                    <div class="duration">10 min</div>
-                </div>
-            </a>
+        <h1 class="not-found">No Tedx Post Found!</h1>
 
-            <a class="card">
-                <div class="thumbnail">
-                    <img src="https://via.assets.so/img.jpg?w=400&h=150&tc=blue&bg=#cecece" alt="TED Talk Thumbnail">
-                    <div class="play-button">
-                        <i class="fa-solid fa-play"></i>
-                    </div>
-                </div>
-                <div class="card-content">
-                    <div class="title">
-                        <h6>
-                            Overcoming Fear
-                        </h6>
-
-                    </div>
-                    <div class="speaker">Michael Lee</div>
-                    <div class="duration">10 min</div>
-                </div>
-            </a>
-            <a class="card">
-                <div class="thumbnail">
-                    <img src="https://via.assets.so/img.jpg?w=400&h=150&tc=blue&bg=#cecece" alt="TED Talk Thumbnail">
-                    <div class="play-button">
-                        <i class="fa-solid fa-play"></i>
-                    </div>
-                </div>
-                <div class="card-content">
-                    <div class="title">
-                        <h6>
-                            Overcoming Fear
-                        </h6>
-
-                    </div>
-                    <div class="speaker">Michael Lee</div>
-                    <div class="duration">10 min</div>
-                </div>
-            </a>
-            <a class="card">
-                <div class="thumbnail">
-                    <img src="https://via.assets.so/img.jpg?w=400&h=150&tc=blue&bg=#cecece" alt="TED Talk Thumbnail">
-                    <div class="play-button">
-                        <i class="fa-solid fa-play"></i>
-                    </div>
-                </div>
-                <div class="card-content">
-                    <div class="title">
-                        <h6>
-                            Overcoming Fear
-                        </h6>
-
-                    </div>
-                    <div class="speaker">Michael Lee</div>
-                    <div class="duration">10 min</div>
-                </div>
-            </a>
-            <a class="card">
-                <div class="thumbnail">
-                    <img src="https://via.assets.so/img.jpg?w=400&h=150&tc=blue&bg=#cecece" alt="TED Talk Thumbnail">
-                    <div class="play-button">
-                        <i class="fa-solid fa-play"></i>
-                    </div>
-                </div>
-                <div class="card-content">
-                    <div class="title">
-                        <h6>
-                            Overcoming Fear
-                        </h6>
-
-                    </div>
-                    <div class="speaker">Michael Lee</div>
-                    <div class="duration">10 min</div>
-                </div>
-            </a>
-            <a class="card">
-                <div class="thumbnail">
-                    <img src="https://via.assets.so/img.jpg?w=400&h=150&tc=blue&bg=#cecece" alt="TED Talk Thumbnail">
-                    <div class="play-button">
-                        <i class="fa-solid fa-play"></i>
-                    </div>
-                </div>
-                <div class="card-content">
-                    <div class="title">
-                        <h6>
-                            Overcoming Fear
-                        </h6>
-
-                    </div>
-                    <div class="speaker">Michael Lee</div>
-                    <div class="duration">10 min</div>
-                </div>
-            </a>
-        </div>
-    </div>
+    {% endif %}
 </section>

@@ -15,8 +15,8 @@
 {% block "content" %}
 
 <!-- Body Content Here -->
-    {% include "course/nav.html" %}
-    {% include "course/course.html" %}
+    {% include "course/nav.html" with course_categories=course_categories %}
+    {% include "course/course.html" with courses=courses %}
 
 {% endblock "content" %}
 

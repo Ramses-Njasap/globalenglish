@@ -3,27 +3,26 @@
         <div class="search-container">
             <h4>Search</h4>
             <div class="spacer-inner-0"></div>
-            <form action="">
-                <input type="text" class="search-input" placeholder="Search blogs...">
+            <form action="{% url 'blog:index' %}" method="get">
+                <input type="text" name="query" class="search-input" placeholder="Search blogs...">
                 <i class="fa fa-search search-icon"></i>
             </form>
         </div>
-        <div class="category-filters">
-            <a href="?filter=education">
-                education
-            </a>
-            <a href="?filter=category">
-                psychology
-            </a>
-            <a href="?filter=mathematics">
-                mathematics
-            </a>
-            <a href="?filter=statistics">
-                statis
-            </a>
-            <a href="">
-                reset
-            </a>
-        </div>
+        {% if blog_categories %}
+
+            <div class="category-filters">
+
+                {% for blog_category in blog_categories %}
+                    
+                    <a href="{% url 'blog:index' %}?category={{blog_category.name}}">
+                        {{blog_category.name}}
+                    </a>
+
+                {% endfor %}
+
+            </div>
+
+        {% endif %}
+
     </div>
 </section>

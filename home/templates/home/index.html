@@ -24,15 +24,15 @@
 
     {% include "home/about.html" %}
 
-    {% include "home/teds.html" %}
+    {% include "home/teds.html" with tedx_count=tedx_count future_tedx_count=future_tedx_count featured_tedx=featured_tedx %}
 
-    {% include "home/course.html" %}
+    {% include "home/course.html" with blog_category=blog_category course_category=course_category tedx_category=tedx_category %}
 
     {% include "home/testimonial.html" %}
 
     {% include "home/contact.html" %}
 
-    {% include "home/blog.html" %}
+    {% include "home/blog.html" with highlighted_blog=highlighted_blog blogs=blogs %}
 
 {% endblock "content" %}
 

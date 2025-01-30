@@ -1,59 +1,38 @@
 <section>
-    <div class="container">
-        <a href="" class="card">
-            <div class="thumbnail">
-                <img src="https://via.assets.so/img.jpg?w=400&h=150&tc=blue&bg=#cecece" alt="TED Talk Thumbnail">
-                <div class="play-button">
-                    <i class="fa-solid fa-play"></i>
-                </div>
-            </div>
-            <div class="card-content">
-                <div class="title">The Power of Ideas</div>
-                <div class="speaker">John Doe</div>
-                <div class="duration">12 min</div>
-            </div>
-        </a>
 
-        <a class="card">
-            <div class="thumbnail">
-                <img src="https://via.assets.so/img.jpg?w=400&h=150&tc=blue&bg=#cecece" alt="TED Talk Thumbnail">
-                <div class="play-button">
-                    <i class="fa-solid fa-play"></i>
-                </div>
-            </div>
-            <div class="card-content">
-                <div class="title">Innovation & Creativity</div>
-                <div class="speaker">Jane Smith</div>
-                <div class="duration">15 min</div>
-            </div>
-        </a>
+    {% if tedxs %}
 
-        <a class="card">
-            <div class="thumbnail">
-                <img src="https://via.assets.so/img.jpg?w=400&h=150&tc=blue&bg=#cecece" alt="TED Talk Thumbnail">
-                <div class="play-button">
-                    <i class="fa-solid fa-play"></i>
-                </div>
-            </div>
-            <div class="card-content">
-                <div class="title">The Future of AI</div>
-                <div class="speaker">Alice Brown</div>
-                <div class="duration">18 min</div>
-            </div>
-        </a>
+        <div class="container">
 
-        <a class="card">
-            <div class="thumbnail">
-                <img src="https://via.assets.so/img.jpg?w=400&h=150&tc=blue&bg=#cecece" alt="TED Talk Thumbnail">
-                <div class="play-button">
-                    <i class="fa-solid fa-play"></i>
-                </div>
-            </div>
-            <div class="card-content">
-                <div class="title">Overcoming Fear</div>
-                <div class="speaker">Michael Lee</div>
-                <div class="duration">10 min</div>
-            </div>
-        </a>
-    </div>
+            {% for tedx in tedxs %}
+
+                <a href="{% url 'tedx:detail' tedx.pk %}" class="card">
+                    <div class="thumbnail">
+                        <img src="{{tedx.image.url}}" alt="TED Talk Thumbnail">
+                        <div class="play-button">
+                            <i class="fa-solid fa-play"></i>
+                        </div>
+                    </div>
+                    <div class="card-content">
+                        <div class="title">
+                            {{tedx.title|truncatechars:20}}
+                        </div>
+                        <div class="speaker">
+                            {{tedx.speaker|truncatechars:20}}
+                        </div>
+                        <div class="duration">
+                            {{tedx.formatted_duration}}
+                        </div>
+                    </div>
+                </a>
+            
+            {% endfor %}
+
+        </div>
+    
+    {% else %}
+
+        <h1 class="not-found">No Tedx Post Found!</h1>
+
+    {% endif %}
 </section>

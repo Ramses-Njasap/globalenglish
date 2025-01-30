@@ -15,8 +15,8 @@
 {% block "content" %}
 
 <!-- Body Content Here -->
-    {% include "tedx/nav.html" %}
-    {% include "tedx/talk.html" %}
+    {% include "tedx/nav.html" with tedx_categories=tedx_categories %}
+    {% include "tedx/talk.html" with tedx_detail=tedx_detail tedxs=tedxs %}
 
 {% endblock "content" %}
 

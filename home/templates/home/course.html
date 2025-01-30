@@ -1,32 +1,43 @@
-<section class="home-card-section">
-    <div class="course-card">
-        <img src="https://via.assets.so/img.jpg?w=400&h=150&tc=blue&bg=#cecece" alt="Course Image" class="course-image">
-        <div class="course-content">
-            <small>Business</small>
-            <h2 class="course-title">Learn Web Development</h2>
-            <p class="course-description">Master HTML, CSS, and JavaScript to build dynamic websites.</p>
-            <a href="#" class="enroll-button">Enroll Now</a>
-        </div>
-    </div>
+{% if blog_category or course_category or tedx_category %}
 
-    <div class="course-card">
-        <img src="https://via.assets.so/img.jpg?w=400&h=150&tc=blue&bg=#cecece" alt="Course Image" class="course-image">
-        <div class="course-content">
-            <small>English</small>
-            <h2 class="course-title">Learn Web Development</h2>
-            <p class="course-description">Master HTML, CSS, and JavaScript to build dynamic websites.</p>
-            <a href="#" class="enroll-button">Enroll Now</a>
-        </div>
-    </div>
+    <section class="home-card-section">
 
-    <div class="course-card">
-        <img src="https://via.assets.so/img.jpg?w=400&h=150&tc=blue&bg=#cecece" alt="Course Image" class="course-image">
-        <div class="course-content">
-            <small>Ted talks</small>
-            <h2 class="course-title">Learn Web Development</h2>
-            <p class="course-description">Master HTML, CSS, and JavaScript to build dynamic websites.</p>
-            <a href="#" class="enroll-button">Enroll Now</a>
-        </div>
-    </div>
+        {% if course_category %}
+            <div class="course-card">
+                <img src="{{course_category.svg.url}}" alt="Course Image" class="course-image">
+                <div class="course-content">
+                    <small>Most popular course category</small>
+                    <h2 class="course-title">{{course_category.name|truncatechars:20}}...</h2>
+                    <p class="course-description">{{course_category.description|truncatechars:60}}</p>
+                    <a href="{% url 'course:index' %}?category={{ course_category.name }}" class="enroll-button">Visit Category</a>
+                </div>
+            </div>
+        {% endif %}
 
-</section>
+        {% if blog_category %}
+            <div class="course-card">
+                <img src="{{blog_category.svg.url}}" alt="Course Image" class="course-image">
+                <div class="course-content">
+                    <small>Most popular blog category</small>
+                    <h2 class="course-title">{{blog_category.name|truncatechars:20}}...</h2>
+                    <p class="course-description">{{blog_category.description|truncatechars:60}}</p>
+                    <a href="{% url 'blog:index' %}?category={{ blog_category.name }}" class="enroll-button">Visit Category</a>
+                </div>
+            </div>
+        {% endif %}
+
+        {% if tedx_category %}
+            <div class="course-card">
+                <img src="{{tedx_category.svg.url}}" alt="Course Image" class="course-image">
+                <div class="course-content">
+                    <small>Most popular Tedx category</small>
+                    <h2 class="course-title">{{tedx_category.name|truncatechars:20}}...</h2>
+                    <p class="course-description">{{tedx_category.description|truncatechars:60}}</p>
+                    <a href="{% url 'tedx:index' %}?category={{ tedx_category.name }}" class="enroll-button">Visit Category</a>
+                </div>
+            </div>
+        {% endif %}
+
+    </section>
+
+{% endif %}

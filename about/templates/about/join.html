@@ -1,0 +1,47 @@
+<section id="join-us">
+    <h2>Join Us</h2>
+    <p>Fill out the form below to get involved with GEAEI.</p>
+
+    {% if messages %}
+        <div id="form-message">
+            {% for message in messages %}
+                <p class="{% if message.tags %}{{ message.tags }}{% endif %}">{{ message }}</p>
+            {% endfor %}
+        </div>
+    {% endif %}
+
+    <div class="join-content">
+        <!-- Left Section: Reasons for Joining -->
+        <div class="join-info">
+            <h3>Why Join GEAEI?</h3>
+            <ul>
+                <li><strong>Empower Communities:</strong> Uplift underserved areas through education and leadership development.</li>
+                <li><strong>Develop Skills:</strong> Gain hands-on experience in education, public speaking, mentoring, and more.</li>
+                <li><strong>Expand Your Network:</strong> Connect with changemakers across Africa and beyond.</li>
+                <li><strong>Make a Difference:</strong> Help create a brighter future for youth, women, and vulnerable populations.</li>
+            </ul>
+        </div>
+
+        <!-- Right Section: Contact Form -->
+        <div class="join-form">
+            <h3>Contact Us</h3>
+            <form action="{% url 'about:index' %}" method="POST">
+                {% csrf_token %}
+                
+                <label for="name">Fullname:</label>
+                <input type="text" id="name" name="name" required>
+
+                <label for="name">Email or Whatsapp:</label>
+                <input type="text" id="contact" name="contact" required>
+
+                <label for="reason">Reason for Contacting:</label>
+                <input type="text" id="reason" name="reason" required>
+
+                <label for="message">Your Message:</label>
+                <textarea id="message" name="message" required></textarea>
+
+                <button type="submit">Send</button>
+            </form>
+        </div>
+    </div>
+</section>

@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+
+{% load static %}
+
+{% block "title_tag" %}
+    {% if course_detail %} {{course_detail.title}} {% else %} Not Found! {% endif %} | Course
+{% endblock "title_tag" %}
+
+{% block "link_tags" %}
+<!-- Link Tags Here -->
+    <link rel="stylesheet" href="{% static 'css/course/nav.css' %}">
+    <link rel="stylesheet" href="{% static 'css/course/view.css' %}">
+{% endblock "link_tags" %}
+
+{% block "content" %}
+
+<!-- Body Content Here -->
+    {% include "course/nav.html" with course_categories=course_categories %}
+    {% include "course/view.html" with course_detail=course_detail courses=courses %}
+
+{% endblock "content" %}
+
+{% block "script_tags" %}
+{% endblock "script_tags" %}

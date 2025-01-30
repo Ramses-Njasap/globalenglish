@@ -1,32 +1,31 @@
 <section class="home-card-section">
-    <div class="course-card">
-        <img src="https://via.assets.so/img.jpg?w=400&h=150&tc=blue&bg=#cecece" alt="Course Image" class="course-image">
-        <div class="course-content">
-            <small>Business</small>
-            <h2 class="course-title">Learn Web Development</h2>
-            <p class="course-description">Master HTML, CSS, and JavaScript to build dynamic websites.</p>
-            <a href="#" class="enroll-button">Enroll Now</a>
-        </div>
-    </div>
 
-    <div class="course-card">
-        <img src="https://via.assets.so/img.jpg?w=400&h=150&tc=blue&bg=#cecece" alt="Course Image" class="course-image">
-        <div class="course-content">
-            <small>English</small>
-            <h2 class="course-title">Learn Web Development</h2>
-            <p class="course-description">Master HTML, CSS, and JavaScript to build dynamic websites.</p>
-            <a href="#" class="enroll-button">Enroll Now</a>
-        </div>
-    </div>
+    {% if courses %}
 
-    <div class="course-card">
-        <img src="https://via.assets.so/img.jpg?w=400&h=150&tc=blue&bg=#cecece" alt="Course Image" class="course-image">
-        <div class="course-content">
-            <small>Ted talks</small>
-            <h2 class="course-title">Learn Web Development</h2>
-            <p class="course-description">Master HTML, CSS, and JavaScript to build dynamic websites.</p>
-            <a href="#" class="enroll-button">Enroll Now</a>
-        </div>
-    </div>
+        {% for course in courses %}
+
+            <div class="course-card">
+                <img src="{{course.image.url}}" alt="Course Image" class="course-image">
+                <div class="course-content">
+                    <small>
+                        {{course.category.name|truncatechars:30}}
+                    </small>
+                    <h2 class="course-title">
+                        {{course.title|truncatechars:21}}
+                    </h2>
+                    <p class="course-description">
+                        {{course.description|truncatechars:80}}
+                    </p>
+                    <a href="{% url 'course:detail' course.pk %}" class="enroll-button">View Course</a>
+                </div>
+            </div>
+
+        {% endfor %}
+    
+    {% else %}
+
+        <h1 class="not-found">No Courses Found!</h1>
+
+    {% endif %}
 
 </section>
