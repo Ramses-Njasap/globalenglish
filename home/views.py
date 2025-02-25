@@ -10,8 +10,7 @@ from course.models import CourseCategory
 from tedx.models import TedxCategory, Tedx, FutureTalksCount
 
 from .models import PaymentInfo, Message
-
-from random import choice
+import secrets
 
 class HomeView(View):
     def get(self, request):
@@ -47,7 +46,7 @@ class HomeView(View):
             tedx_category = None
         
         highlighted_blogs = Blog.objects.filter(is_highlight=True)
-        highlighted_blog = choice(highlighted_blogs) if highlighted_blogs.exists() else None
+        highlighted_blog = secrets.choice(highlighted_blogs) if highlighted_blogs.exists() else None
 
         blogs = Blog.objects.order_by('?')[:2]
 
