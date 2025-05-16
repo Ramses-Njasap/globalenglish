@@ -156,3 +156,4 @@ MEDIA_URL = 'https://res.cloudinary.com/your_cloud_name/'
 # https://docs.djangoproject.com/en/5.1/ref/settings/#default-auto-field
 
 DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
+SESSION_COOKIE_SECURE = True
